@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Patient Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-page">
+    <div class="login-visual">
+        <div class="brand light-brand">
+            <i class="fa-solid fa-heart-pulse"></i>
+            MediCare
+        </div>
+        <div class="login-message">
+            <span class="eyebrow">SMART HEALTHCARE MANAGEMENT</span>
+            <h1>Better care.<br>Better management.</h1>
+            <p>Manage patients, appointments and billing from one simple platform.</p>
+            <div class="login-decoration">
+                <i class="fa-solid fa-staff-snake"></i>
+                <i class="fa-solid fa-heart-pulse"></i>
+                <i class="fa-solid fa-hospital"></i>
+            </div>
+        </div>
+        <p class="login-footer">© 2026 MediCare Management System</p>
+    </div>
+
+    <div class="login-form-area">
+        <div class="login-form">
+            <div class="mobile-brand brand">
+                <i class="fa-solid fa-heart-pulse"></i> MediCare
+            </div>
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Sign in to your account</h2>
+            <p class="muted">Enter your details to access your dashboard.</p>
+
+            <form id="loginForm">
+                <label>Email Address</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="admin@medicare.com" required>
+                </div>
+
+                <label>Password</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <p id="loginError" class="error-message"></p>
+                <button class="primary-btn full-btn" type="submit">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <p class="demo-hint">Demo: admin@medicare.com / Admin@123</p>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-heart-pulse"></i> MediCare
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav>
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </button>
+            <button class="nav-link" data-page="patients">
+                <i class="fa-solid fa-users"></i> Patients
+            </button>
+            <button class="nav-link" data-page="billing">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Billing
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="fa-solid fa-headset"></i>
+                <strong>Need help?</strong>
+                <p>Contact your system administrator.</p>
+            </div>
+            <button id="logoutBtn" class="nav-link logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="icon-btn mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h3 id="pageHeading">Dashboard</h3>
+                <p class="muted" id="pageSubheading">Welcome back! Here's your overview.</p>
+            </div>
+            <div class="topbar-right">
+                <div class="today-date" id="todayDate"></div>
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong id="userName">Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page-section">
+            <div class="welcome-banner">
+                <div>
+                    <span>OVERVIEW</span>
+                    <h2>Good to see you, Admin! 👋</h2>
+                    <p>Here's what's happening in your hospital today.</p>
+                </div>
+                <div class="banner-icon"><i class="fa-solid fa-hospital-user"></i></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon teal"><i class="fa-solid fa-users"></i></div>
+                    <p>Total Patients</p>
+                    <h2 id="totalPatients">0</h2>
+                    <small>Registered patients</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fa-solid fa-file-invoice"></i></div>
+                    <p>Total Bills</p>
+                    <h2 id="totalBills">0</h2>
+                    <small>Generated bills</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fa-solid fa-wallet"></i></div>
+                    <p>Total Paid</p>
+                    <h2 id="totalPaid">₹0</h2>
+                    <small>Successfully paid</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                    <p>Total Pending</p>
+                    <h2 id="totalPending">₹0</h2>
+                    <small>Awaiting payment</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recently Added Patients</h3>
+                            <p class="muted">Latest patient registrations</p>
+                        </div>
+                        <button class="text-btn" data-go="patients">View all <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Patient ID</th>
+                                    <th>Date Added</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentPatients"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-card quick-card">
+                    <h3>Quick Actions</h3>
+                    <p class="muted">Manage your healthcare operations.</p>
+                    <button class="quick-action" data-action="add-patient">
+                        <span class="quick-icon teal"><i class="fa-solid fa-user-plus"></i></span>
+                        <span><strong>Add Patient</strong><small>Register a new patient</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button class="quick-action" data-action="add-bill">
+                        <span class="quick-icon blue"><i class="fa-solid fa-file-circle-plus"></i></span>
+                        <span><strong>Create Bill</strong><small>Generate a patient bill</small></span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PATIENTS PAGE -->
+        <section id="patientsPage" class="page-section hidden">
+            <div class="section-heading">
+                <div>
+                    <h2>Patient Management</h2>
+                    <p class="muted">Manage and maintain patient records.</p>
+                </div>
+                <button class="primary-btn" id="addPatientBtn">
+                    <i class="fa-solid fa-plus"></i> Add Patient
+                </button>
+            </div>
+
+            <div class="content-card">
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="patientSearch" placeholder="Search patient name...">
+                    </div>
+                    <select id="genderFilter">
+                        <option value="">All Genders</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <select id="patientSort" aria-label="Sort patients">
+                        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+                        <option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option>
+                    </select>
+                    <button class="secondary-btn export-btn" id="exportPatientsBtn" type="button"><i class="fa-solid fa-download"></i> Export CSV</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Patient Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsTable"></tbody>
+                    </table>
+                </div>
+                <div class="table-footer" id="patientCount"></div><div class="pagination" id="patientPagination"></div>
+            </div>
+        </section>
+
+        <!-- BILLING PAGE -->
+        <section id="billingPage" class="page-section hidden">
+            <div class="section-heading">
+                <div>
+                    <h2>Billing Management</h2>
+                    <p class="muted">Create, track and manage patient bills.</p>
+                </div>
+                <button class="primary-btn" id="addBillBtn">
+                    <i class="fa-solid fa-plus"></i> Create Bill
+                </button>
+            </div>
+
+            <div class="billing-summary">
+                <div class="summary-card">
+                    <span>Total Bills</span><strong id="billingCount">0</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Paid Amount</span><strong id="billingPaid">₹0</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Pending Amount</span><strong id="billingPending">₹0</strong>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="billSearch" type="search" placeholder="Search bill or patient...">
+                    </div>
+                    <select id="billStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <select id="billSort" aria-label="Sort bills">
+                        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+                        <option value="amount-high">Amount: high to low</option><option value="amount-low">Amount: low to high</option>
+                    </select>
+                    <button class="secondary-btn export-btn" id="exportBillsBtn" type="button"><i class="fa-solid fa-download"></i> Export CSV</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bill ID</th>
+                                <th>Patient</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Tax</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="billsTable"></tbody>
+                    </table>
+                </div>
+                <div class="table-footer" id="billCount"></div><div class="pagination" id="billPagination"></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- REUSABLE MODAL -->
+<div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h3 id="modalTitle">Add Patient</h3>
+                <p class="muted" id="modalDescription">Enter the required information.</p>
+            </div>
+            <button id="closeModal" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

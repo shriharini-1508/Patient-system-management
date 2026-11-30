@@ -1,0 +1,2 @@
+import {Entity,PrimaryGeneratedColumn,Column,CreateDateColumn,UpdateDateColumn,OneToMany} from 'typeorm'; import {Bill} from './bill.entity';
+@Entity('patients') export class Patient {@PrimaryGeneratedColumn('uuid') id:string; @Column() name:string; @Column('int') age:number; @Column() gender:string; @Column() phone:string; @Column() email:string; @Column({type:'text'}) address:string; @CreateDateColumn() createdAt:Date; @UpdateDateColumn() updatedAt:Date; @OneToMany(()=>Bill,b=>b.patient) bills:Bill[];}
